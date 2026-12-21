@@ -73,6 +73,7 @@ jobs:
             if [ "$os" = windows ]; then suffix=".exe"; fi
             GOOS="$os" GOARCH="$arch" go build -trimpath -ldflags "-s -w" -o "dist/cytoweave-$os-$arch$suffix" .
           done
+          python3 packaging/package.py
           cd dist && sha256sum cytoweave-* > SHA256SUMS && cat SHA256SUMS
       - name: Draft the release
         env:

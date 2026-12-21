@@ -15,7 +15,9 @@ experiments are inside it, so nothing else needs to be installed.
 | Windows | ARM64 | `cytoweave-windows-arm64.exe` |
 
 Each release also has `SHA256SUMS`, the SHA-256 checksum of every file. The
-installers need it.
+installers need it. New releases also contain `cytoweave-darwin-arm64.app.zip`
+and `cytoweave-darwin-amd64.app.zip` (Finder-ready application bundles) and
+`cytoweave-icon.png` (Linux application menu icon).
 
 ## macOS and Linux
 
@@ -32,6 +34,14 @@ checksum and runs the downloaded program's `--version`, and only then moves it
 into place, so a failed download never replaces a working copy. It does not use
 `sudo`, change `PATH` or start CytoWeave. If `$HOME/.local/bin` is not on
 your `PATH`, it prints the full path to run.
+
+On Linux, the installer also registers CytoWeave in the current user's application
+menu with its icon. On macOS, it installs a branded `CytoWeave.app` in
+`~/Applications` (the command-line executable remains available). The macOS
+ZIP can also be extracted directly from a release or build artifact. Bundles
+are not Developer ID signed or notarized. The running window is still managed
+by the chosen browser, so its taskbar or Dock identity can vary.
+If the release has no launcher assets, only the CLI executable is installed.
 
 To read the installer before running it:
 
@@ -200,7 +210,7 @@ choose **Properties**, check **Unblock** on the **General** tab and click
 
 ## Upgrading and going back
 
-Running the installer again upgrades CytoWeave. A failed download, checksum
+CytoWeave does not automatically check for or install updates. Running the installer again upgrades CytoWeave. A failed download, checksum
 or version check leaves the installed copy as it was. The workspace library is
 not touched.
 
@@ -221,7 +231,11 @@ Delete the program: `~/.local/bin/cytoweave` on macOS and Linux, or the
 `%LocalAppData%\Programs\CytoWeave` folder on Windows, whose entry you can
 also remove from the user `PATH` (**Settings → System → About → Advanced
 system settings → Environment Variables**). Remove the `CytoWeave` shortcut
-from your Start menu's Programs folder as well.
+from your Start menu's Programs folder as well. On macOS, also remove
+`~/Applications/CytoWeave.app`. On Linux, remove
+`applications/fr.bywilfried.cytoweave.desktop` and
+`icons/hicolor/256x256/apps/cytoweave.png` from `$XDG_DATA_HOME`
+(default: `~/.local/share`).
 
 CytoWeave keeps your workspace library (saved workspaces and a copy of each FCS
 file you added, stored by checksum) in `~/Library/Application Support/CytoWeave`
