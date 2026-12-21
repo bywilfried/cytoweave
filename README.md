@@ -267,11 +267,13 @@ guides to every view, with screenshots.
 
 ## Install
 
+These commands install releases from the [bywilfried/cytoweave fork](https://github.com/bywilfried/cytoweave/releases). A published release with binaries and `SHA256SUMS` is required; manual Build CytoWeave workflow artifacts can be downloaded and run directly instead.
+
 ### macOS and Linux
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh | sh
+  https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh | sh
 ```
 
 This installs the latest release as `$HOME/.local/bin/cytoweave`. It checks the
@@ -284,7 +286,7 @@ after both checks pass. It does not use `sudo` or change `PATH`; if
 Run in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | iex
 ```
 
 This installs to `%LocalAppData%\Programs\CytoWeave`, checks the checksum and
@@ -1305,7 +1307,7 @@ The R and Python clients in [`clients/`](clients/) make each one a function
 and find the running CytoWeave themselves:
 
 ```r
-library(cytoweave)          # remotes::install_github("robert-mcdermott/cytoweave", subdir = "clients/r")
+library(cytoweave)          # remotes::install_github("bywilfried/cytoweave", subdir = "clients/r")
 cw_connect()
 states <- cw_differential_analysis("condition", groups = c("Unstimulated", "Stimulated"),
                                    pair_by = "subject")
@@ -1313,7 +1315,7 @@ as.data.frame(states)
 ```
 
 ```python
-import cytoweave            # pip install "git+https://github.com/robert-mcdermott/cytoweave#subdirectory=clients/python"
+import cytoweave            # pip install "git+https://github.com/bywilfried/cytoweave#subdirectory=clients/python"
 cw = cytoweave.connect()
 table = cw.statistics_table(statistic="freqParent").frame()
 ```

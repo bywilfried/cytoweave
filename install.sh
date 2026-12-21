@@ -1,10 +1,10 @@
 #!/bin/sh
 # Installs CytoWeave on macOS or Linux:
-#   curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh | sh
+#   curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh | sh
 set -eu
 umask 022
 
-REPOSITORY=${CYTOWEAVE_REPOSITORY:-robert-mcdermott/cytoweave}
+REPOSITORY=${CYTOWEAVE_REPOSITORY:-bywilfried/cytoweave}
 VERSION=${CYTOWEAVE_VERSION:-latest}
 INSTALL_DIR=${CYTOWEAVE_INSTALL_DIR:-}
 TMP_DIR=""
@@ -38,7 +38,7 @@ Options:
 Environment:
   CYTOWEAVE_VERSION     Same as --version.
   CYTOWEAVE_INSTALL_DIR Same as --install-dir.
-  CYTOWEAVE_REPOSITORY  GitHub owner/repository. Defaults to the official repository.
+  CYTOWEAVE_REPOSITORY  GitHub owner/repository. Defaults to bywilfried/cytoweave.
 
 The installer downloads the release binary for this computer and SHA256SUMS from
 GitHub, verifies the SHA-256 checksum and the binary's version, and then installs

@@ -23,7 +23,7 @@ Install the latest release as `$HOME/.local/bin/cytoweave`:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh | sh
+  https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh | sh
 ```
 
 The installer detects the operating system and CPU and downloads the matching
@@ -37,18 +37,18 @@ To read the installer before running it:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSLo install-cytoweave.sh \
-  https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh
+  https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh
 less install-cytoweave.sh
 sh install-cytoweave.sh
 ```
 
 To install a particular release, give its tag (the
-[releases page](https://github.com/robert-mcdermott/cytoweave/releases)
+[releases page](https://github.com/bywilfried/cytoweave/releases)
 lists them):
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh |
+  https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh |
   CYTOWEAVE_VERSION=v0.8.1 sh
 ```
 
@@ -56,7 +56,7 @@ To install somewhere else, use a directory you can write to:
 
 ```sh
 curl --proto '=https' --tlsv1.2 -fsSL \
-  https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.sh |
+  https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.sh |
   CYTOWEAVE_INSTALL_DIR="$HOME/bin" sh
 ```
 
@@ -66,7 +66,7 @@ A downloaded installer takes the same settings as options:
 sh install-cytoweave.sh --version v0.8.1 --install-dir "$HOME/bin"
 ```
 
-`CYTOWEAVE_REPOSITORY=owner/repository` installs from a fork. For a
+`CYTOWEAVE_REPOSITORY=owner/repository` overrides the default repository (`bywilfried/cytoweave`). For a
 system-wide installation, download and read the script, then run it with an
 administrator-owned `--install-dir`. Never pipe a download straight into
 `sudo sh`.
@@ -76,7 +76,7 @@ administrator-owned `--install-dir`. Never pipe a download straight into
 In PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | iex
 ```
 
 The program is installed as
@@ -111,13 +111,13 @@ piped form reads:
 ```powershell
 $env:CYTOWEAVE_VERSION = 'v0.8.1'
 $env:CYTOWEAVE_INSTALL_DIR = "$HOME\bin"
-irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | iex
 ```
 
 or build a script block, which accepts parameters:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1))) `
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1))) `
   -Version v0.8.1 -InstallDir "$HOME\bin"
 ```
 
@@ -125,7 +125,7 @@ or build a script block, which accepts parameters:
 | --- | --- | --- |
 | `-Version` | `CYTOWEAVE_VERSION` | Release tag to install. Defaults to the latest release. |
 | `-InstallDir` | `CYTOWEAVE_INSTALL_DIR` | Absolute installation folder. |
-| `-Repository` | `CYTOWEAVE_REPOSITORY` | GitHub `owner/repository`, for forks. |
+| `-Repository` | `CYTOWEAVE_REPOSITORY` | GitHub `owner/repository`, defaults to `bywilfried/cytoweave`. |
 | `-Architecture` | `CYTOWEAVE_ARCH` | `amd64` or `arm64`, when detection fails. |
 | `-NoPathUpdate` | `CYTOWEAVE_NO_PATH_UPDATE` | Leave the user `PATH` unchanged. |
 
@@ -136,7 +136,7 @@ A parameter takes precedence over its environment variable.
 ```powershell
 $Installer = Join-Path $env:TEMP 'install-cytoweave.ps1'
 Invoke-WebRequest -UseBasicParsing `
-  'https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1' `
+  'https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1' `
   -OutFile $Installer
 Get-Content $Installer
 powershell -ExecutionPolicy Bypass -File $Installer
@@ -148,8 +148,8 @@ On macOS or Linux, choose the file for your computer from the table above:
 
 ```sh
 ASSET=cytoweave-linux-amd64
-curl -fLO "https://github.com/robert-mcdermott/cytoweave/releases/latest/download/$ASSET"
-curl -fLO https://github.com/robert-mcdermott/cytoweave/releases/latest/download/SHA256SUMS
+curl -fLO "https://github.com/bywilfried/cytoweave/releases/latest/download/$ASSET"
+curl -fLO https://github.com/bywilfried/cytoweave/releases/latest/download/SHA256SUMS
 grep "  $ASSET\$" SHA256SUMS | sha256sum --check -
 chmod +x "$ASSET"
 ./"$ASSET" --version
@@ -161,7 +161,7 @@ In PowerShell:
 
 ```powershell
 $Asset = 'cytoweave-windows-amd64.exe'
-$Base = 'https://github.com/robert-mcdermott/cytoweave/releases/latest/download'
+$Base = 'https://github.com/bywilfried/cytoweave/releases/latest/download'
 Invoke-WebRequest -UseBasicParsing "$Base/$Asset" -OutFile $Asset
 Invoke-WebRequest -UseBasicParsing "$Base/SHA256SUMS" -OutFile SHA256SUMS
 $Expected = (Select-String -Path SHA256SUMS -Pattern ('  ' + [regex]::Escape($Asset) + '$')).Line.Split(' ')[0]
@@ -212,7 +212,7 @@ CYTOWEAVE_VERSION=v0.1.0 sh install-cytoweave.sh
 
 ```powershell
 $env:CYTOWEAVE_VERSION = 'v0.1.0'
-irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | iex
 ```
 
 ## Uninstalling
@@ -234,7 +234,7 @@ if you no longer need those workspaces; deleted workspaces are first moved to it
 With the Go version in `go.mod` or newer:
 
 ```sh
-git clone https://github.com/robert-mcdermott/cytoweave.git
+git clone https://github.com/bywilfried/cytoweave.git
 cd cytoweave
 go test ./...
 go build -o cytoweave .

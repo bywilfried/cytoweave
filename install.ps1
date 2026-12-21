@@ -16,10 +16,10 @@
     ask about the installed executable.
 
 .EXAMPLE
-    irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | iex
 
 .EXAMPLE
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/robert-mcdermott/cytoweave/main/install.ps1))) -Version v0.1.0
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1))) -Version v0.1.0
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir "$HOME\bin"
@@ -251,7 +251,7 @@ function Invoke-CytoWeaveInstall {
     param(
         [string]$Version = 'latest',
         [string]$InstallDir,
-        [string]$Repository = 'robert-mcdermott/cytoweave',
+        [string]$Repository = 'bywilfried/cytoweave',
         [string]$Architecture,
         [switch]$NoPathUpdate
     )
