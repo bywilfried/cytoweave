@@ -210,7 +210,17 @@ choose **Properties**, check **Unblock** on the **General** tab and click
 
 ## Upgrading and going back
 
-CytoWeave does not automatically check for or install updates. Running the installer again upgrades CytoWeave. A failed download, checksum
+CytoWeave checks the latest published stable release of `bywilfried/cytoweave`
+when the desktop interface starts. The **Check for updates** command also
+checks on demand. No executable is downloaded or replaced without explicit
+confirmation. On Windows and Linux (and stand-alone macOS binaries), the
+updater verifies SHA-256, saves the current workspace, replaces the running
+executable in its original folder, and reconnects the browser window. The
+executable's directory must be writable. For macOS `.app` bundles, use the
+release's application ZIP instead. After an in-place update the current browser
+window reconnects to a restarted server; that server runs until stopped rather
+than tracking closure of the previous browser process. Use `--no-updates` to
+disable release checks. Running the installer again also upgrades CytoWeave. A failed download, checksum
 or version check leaves the installed copy as it was. The workspace library is
 not touched.
 
