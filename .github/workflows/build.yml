@@ -1,0 +1,43 @@
+name: Build CytoWeave
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build all platforms
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Go tests
+        run: go test ./...
+      - name: Build executables
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for target in darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            os="${target%/*}"
+            arch="${target#*/}"
+            suffix=""
+            if [ "$os" = windows ]; then suffix=".exe"; fi
+            GOOS="$os" GOARCH="$arch" go build -trimpath -ldflags "-s -w" -o "dist/cytoweave-$os-$arch$suffix" .
+          done
+          cd dist
+          sha256sum cytoweave-* > SHA256SUMS
+          cat SHA256SUMS
+      - name: Upload compiled applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: CytoWeave-${{ github.run_number }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
