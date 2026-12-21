@@ -220,7 +220,8 @@ irm https://raw.githubusercontent.com/bywilfried/cytoweave/main/install.ps1 | ie
 Delete the program: `~/.local/bin/cytoweave` on macOS and Linux, or the
 `%LocalAppData%\Programs\CytoWeave` folder on Windows, whose entry you can
 also remove from the user `PATH` (**Settings → System → About → Advanced
-system settings → Environment Variables**).
+system settings → Environment Variables**). Remove the `CytoWeave` shortcut
+from your Start menu's Programs folder as well.
 
 CytoWeave keeps your workspace library (saved workspaces and a copy of each FCS
 file you added, stored by checksum) in `~/Library/Application Support/CytoWeave`
@@ -240,5 +241,17 @@ go test ./...
 go build -o cytoweave .
 ./cytoweave --version
 ```
+
+For Windows builds with the embedded application icon, generate the resource
+objects before building (the GitHub Actions workflows do this automatically):
+
+```sh
+go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64,arm64
+go build -o cytoweave.exe .
+```
+
+The icon uses `web/favicon.svg` as its source; the Windows installer also
+creates a Start menu shortcut. In browser mode, the window/taskbar icon is
+managed by the browser and may still display that browser's identity.
 
 The [README](../README.md#development) describes development and releases.
