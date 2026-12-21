@@ -1,12 +1,13 @@
 name: Release
 
-# Run manually with an existing tag (e.g. v0.1.0) to build the binaries and attach them,
-# their checksums and the matching CHANGELOG.md section to a draft release.
+# Run manually with a version tag (e.g. v0.1.0). Build the existing tag if present,
+# otherwise build the selected ref and create its tag only after successful tests and builds.
+# Attach binaries, checksums and the matching CHANGELOG.md section to a draft release.
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing release tag (e.g. v0.1.0)'
+        description: 'Release tag (created if missing, e.g. v0.1.0)'
         required: true
         type: string
 
@@ -27,8 +28,18 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
-        with:
-          ref: refs/tags/${{ inputs.tag }}
+      - name: Select release source
+        run: |
+          if git ls-remote --exit-code --refs origin "refs/tags/$RELEASE_TAG"; then
+            git fetch --no-tags --depth=1 origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            git checkout --detach "refs/tags/$RELEASE_TAG"
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              exit "$status"
+            fi
+            echo "Tag $RELEASE_TAG does not exist; building the selected commit."
+          fi
       - uses: actions/setup-go@v5
         with:
           # Release binaries are built with a Go release that still gets security fixes; CI tests
@@ -75,6 +86,11 @@ jobs:
           done
           python3 packaging/package.py
           cd dist && sha256sum cytoweave-* > SHA256SUMS && cat SHA256SUMS
+      - name: Create release tag if missing
+        run: |
+          if ! git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            git push origin "HEAD:refs/tags/$RELEASE_TAG"
+          fi
       - name: Draft the release
         env:
           GH_TOKEN: ${{ github.token }}
